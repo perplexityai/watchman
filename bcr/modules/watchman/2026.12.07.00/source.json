@@ -1,0 +1,18 @@
+{
+    "url": "https://github.com/facebook/watchman/archive/refs/tags/v2026.12.07.00.tar.gz",
+    "integrity": "sha256-2wVBEN/FK61w+A3U80GJ1EkmZr5qNDFmWPKAArlPox0=",
+    "strip_prefix": "watchman-2026.12.07.00",
+    "overlay": {
+        "BUILD.bazel": "sha256-rVCUHX2DbaonuKL0udP0e9XHzli2DxS6VxXh+KZhbUo=",
+        "MODULE.bazel": "sha256-n1HhDA2cxxdfHpcWeSQ5fqHKQTVJndnxNvxLcmYEwTA=",
+        "bazel/patches/BUILD.bazel": "sha256-bMzIuyOaQOqAyg7TZ36UZjp0iHUaT9KAqHDuhenE56Q=",
+        "bazel/patches/edencommon-mingw.patch": "sha256-FDi++3oFtLytSfvXBvlz09RCWTB6LHbbD7k04GTwQFI=",
+        "bazel/third_party/BUILD.bazel": "sha256-moyfBb5t5+QNTt9ZDi2q63ANyZfbBX4BapOv/k90C7c=",
+        "bazel/third_party/edencommon.BUILD.bazel": "sha256-PT0GqM6SIltBb534uyv9LmD17I71oPgxYJZXqO5vnZ8=",
+        "bazel/third_party/fb303.BUILD.bazel": "sha256-pjaG1I/YS1wPcL0IuHRYy6y1XSJ0bY1otuRuFprgrsQ="
+    },
+    "patch_strip": 1,
+    "patches": {
+        "watchman-bazel.patch": "sha256-L1iNGtS+PIYXB4t4mb2z26KJMsQzfw5w8wvMexzJKIk="
+    }
+}

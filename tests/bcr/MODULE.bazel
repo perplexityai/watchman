@@ -5,7 +5,7 @@ bazel_dep(name = "libaio", version = "0.3.113.bcr.1")
 
 bazel_dep(
     name = "watchman",
-    version = "2026.07.06.00",
+    version = "2026.12.07.00",
 )
 
 # libevent's Windows backend includes event2/rpc.h from event_core, but the
