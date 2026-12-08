@@ -17,7 +17,8 @@
         "github:facebook/watchman"
     ],
     "versions": [
-        "2026.07.06.00"
+        "2026.07.06.00",
+        "2026.12.07.00"
     ],
     "yanked_versions": {}
 }
