@@ -14,6 +14,10 @@ name: ci
         type: string
         required: false
         default: ''
+    secrets:
+      BB_RW_KEY:
+        description: Post-merge BuildBuddy writer key
+        required: false
 permissions:
   actions: read
   contents: read
@@ -21,6 +25,7 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: "${{ github.event_name == 'pull_request' }}"
 env:
+  BB_RO_KEY: ${{ vars.BB_RO_KEY }}
   CI_RUN_ID: "${{ github.run_id }}-${{ github.run_attempt }}"
   CI_RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{
     github.run_id }}"
@@ -28,8 +33,10 @@ jobs:
   bcr-8-4-1:
     name: BCR overlay / Bazel 8.4.1
     runs-on: ubuntu-24.04
+    environment: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && (inputs.ref == '' || inputs.ref == github.sha) && 'ci' || '' }}
     timeout-minutes: 120
     env:
+      BB_RW_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && (inputs.ref == '' || inputs.ref == github.sha) && secrets.BB_RW_KEY || '' }}
       USE_BAZEL_VERSION: 8.4.1
       CI_CACHE_DIR: "/tmp/oss-ci"
     steps:
@@ -49,8 +56,10 @@ jobs:
   bcr-9-2-0:
     name: BCR overlay / Bazel 9.2.0
     runs-on: ubuntu-24.04
+    environment: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && (inputs.ref == '' || inputs.ref == github.sha) && 'ci' || '' }}
     timeout-minutes: 120
     env:
+      BB_RW_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && (inputs.ref == '' || inputs.ref == github.sha) && secrets.BB_RW_KEY || '' }}
       USE_BAZEL_VERSION: 9.2.0
       CI_CACHE_DIR: "/tmp/oss-ci"
     steps:
@@ -85,6 +94,8 @@ jobs:
     - name: Run checks
       run: |-
         python3 -B .github/scripts/test-gha-release-gate.py
+        python3 -B .github/ci/bazel_test.py
+        python3 -B .github/ci/artifacts_test.py
         bash .github/ci/verify-hooks.sh
       shell: bash
     env:
@@ -92,8 +103,10 @@ jobs:
   dist-build:
     name: Cross-build optimized distributions
     runs-on: ubuntu-24.04
+    environment: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && (inputs.ref == '' || inputs.ref == github.sha) && 'ci' || '' }}
     timeout-minutes: 120
     env:
+      BB_RW_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && (inputs.ref == '' || inputs.ref == github.sha) && secrets.BB_RW_KEY || '' }}
       USE_BAZEL_VERSION: 9.1.0
       CI_CACHE_DIR: "/tmp/oss-ci"
     steps:
