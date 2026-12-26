@@ -7,7 +7,7 @@ cd tests/bcr
 # @llvm or @watchman_development), so use BuildBuddy for remote cache + BES only
 # and execute locally on the runner.
 remote_cache_only_flags=()
-if [[ -n "${BB_RO_KEY:-}${BB_RW_KEY:-}" ]]; then
+if [[ -n "${BUILDBUDDY_ARTIFACTS_DIRECTORY:-}" ]]; then
   remote_cache_only_flags=(
     --remote_executor=
     --extra_execution_platforms=
