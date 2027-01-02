@@ -33,6 +33,10 @@ jobs:
       commit: "${{ steps.gate.outputs.commit }}"
   build:
     needs: gate
+    permissions:
+      actions: read
+      contents: read
+      statuses: read
     uses: "./.github/workflows/ci.yml"
     with:
       ref: "${{ needs.gate.outputs.commit }}"
