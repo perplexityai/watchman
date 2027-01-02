@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 (2027-01-02)
+
+## What's Changed
+* test: verify listener stays responsive after watch-project by @longlho in https://github.com/perplexityai/watchman/pull/34
+
+
+**Full Changelog**: https://github.com/perplexityai/watchman/compare/v0.4.0...v0.4.1
+
 ## 0.4.0 (2026-12-08)
 
 ## What's Changed
